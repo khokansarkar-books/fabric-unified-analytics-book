@@ -1,0 +1,5 @@
+// Example query for the KQL source. Question: Which freezers breached in the last 24 hours? (Lab 17 step 5)
+FreezerReadings
+| where ts > ago(24h) and temp_c > -15
+| summarize max_temp = max(temp_c), first_breach = min(ts) by store_id, freezer_id
+| order by max_temp desc

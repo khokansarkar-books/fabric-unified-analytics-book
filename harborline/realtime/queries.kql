@@ -1,0 +1,44 @@
+// Queries from Chapters 12 and 13. Run each block separately.
+
+// Lab 12 step 6
+FreezerReadings | count
+
+FreezerReadings
+| summarize max_temp = max(temp_c) by store_id, freezer_id
+| where max_temp > -15
+
+FreezerReadings
+| where store_id == 37 and freezer_id == 1
+| project ts, temp_c
+| render timechart
+
+// Warm freezers in the last hour (12.3)
+FreezerReadings
+| where ts > ago(1h)
+| summarize max_temp = max(temp_c) by store_id, freezer_id
+| where max_temp > -15
+| order by max_temp desc
+
+// Each region's warmest freezer (13.1)
+let threshold = -15.0;
+FreezerReadings
+| where ts > ago(1h)
+| summarize max_temp = max(temp_c) by store_id, freezer_id
+| join kind=inner (stores | project store_id, region) on store_id
+| summarize arg_max(max_temp, store_id, freezer_id) by region
+| extend status = iff(max_temp > threshold, "ALERT", "ok")
+
+// Anomalies (13.1)
+FreezerReadings
+| where ts > ago(1d)
+| make-series avg_temp = avg(temp_c) on ts step 1m by store_id, freezer_id
+| extend anomaly = series_decompose_anomalies(avg_temp, 2.5)
+| mv-expand ts to typeof(datetime), avg_temp to typeof(real), anomaly to typeof(int)
+| where anomaly != 0
+
+// Dashboard tile with parameters _store and _startTime (13.2)
+FreezerReadings
+| where ts > _startTime
+| where isempty(_store) or store_id == _store
+| summarize avg_temp = avg(temp_c) by bin(ts, 1m), freezer = strcat(store_id, "-", freezer_id)
+| render timechart

@@ -1,0 +1,6 @@
+-- Role: Regional managers, filter on Store
+[region] IN
+    CALCULATETABLE (
+        VALUES ( UserRegion[region] ),
+        UserRegion[user_email] = USERPRINCIPALNAME ()
+    )

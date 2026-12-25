@@ -1,0 +1,7 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    Store[region],
+    "Net Sales", [Net Sales],
+    "Gross Margin %", [Gross Margin %]
+)
+ORDER BY [Net Sales] DESC

@@ -1,0 +1,11 @@
+-- Row-level security roles on the Store table (section 15.3). Enter each filter in its role.
+
+-- Role: North managers, filter on Store
+[region] = "North"
+
+-- Role: Regional managers, filter on Store
+[region] IN
+    CALCULATETABLE (
+        VALUES ( UserRegion[region] ),
+        UserRegion[user_email] = USERPRINCIPALNAME ()
+    )

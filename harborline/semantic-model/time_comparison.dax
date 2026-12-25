@@ -1,0 +1,12 @@
+-- Calculation group "Time comparison" (section 14.4). Three calculation items.
+
+-- Calculation item: Current
+SELECTEDMEASURE ()
+
+-- Calculation item: Last week
+CALCULATE ( SELECTEDMEASURE (), DATEADD ( 'Date'[date_key], -7, DAY ) )
+
+-- Calculation item: WoW %
+VAR CurrentValue = SELECTEDMEASURE ()
+VAR PriorValue = CALCULATE ( SELECTEDMEASURE (), DATEADD ( 'Date'[date_key], -7, DAY ) )
+RETURN DIVIDE ( CurrentValue - PriorValue, PriorValue )

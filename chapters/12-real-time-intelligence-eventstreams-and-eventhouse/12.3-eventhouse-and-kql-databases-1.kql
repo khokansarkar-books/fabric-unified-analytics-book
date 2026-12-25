@@ -1,0 +1,5 @@
+FreezerReadings
+| where ts > ago(1h)
+| summarize max_temp = max(temp_c) by store_id, freezer_id
+| where max_temp > -15
+| order by max_temp desc

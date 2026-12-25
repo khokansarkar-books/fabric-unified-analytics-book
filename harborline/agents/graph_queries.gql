@@ -1,0 +1,11 @@
+// GQL for the graph behind the ontology (section 17.3)
+
+MATCH (s:Store)-[:HAS_FREEZER]->(f:Freezer)-[:HAD]->(b:TemperatureBreach)
+WHERE b.started_at > CURRENT_TIMESTAMP - DURATION('PT12H')
+RETURN s.store_name, f.freezer_key, b.max_temp_c
+ORDER BY b.max_temp_c DESC
+
+MATCH (s1:Store {store_id: 37})-[:SELLS]->(:Product)<-[:SUPPLIES]-(sup:Supplier)
+      -[:SUPPLIES]->(:Product)<-[:SELLS]-(s2:Store)
+WHERE s2.store_id <> 37
+RETURN DISTINCT sup.name, s2.store_name

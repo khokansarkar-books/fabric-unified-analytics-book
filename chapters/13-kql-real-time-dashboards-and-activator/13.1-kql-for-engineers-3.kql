@@ -1,0 +1,6 @@
+FreezerReadings
+| where ts > ago(1d)
+| make-series avg_temp = avg(temp_c) on ts step 1m by store_id, freezer_id
+| extend anomaly = series_decompose_anomalies(avg_temp, 2.5)
+| mv-expand ts to typeof(datetime), avg_temp to typeof(real), anomaly to typeof(int)
+| where anomaly != 0

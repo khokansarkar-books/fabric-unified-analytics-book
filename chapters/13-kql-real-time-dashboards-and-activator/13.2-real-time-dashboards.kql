@@ -1,0 +1,5 @@
+FreezerReadings
+| where ts > _startTime
+| where isempty(_store) or store_id == _store
+| summarize avg_temp = avg(temp_c) by bin(ts, 1m), freezer = strcat(store_id, "-", freezer_id)
+| render timechart

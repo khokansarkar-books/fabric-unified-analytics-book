@@ -1,0 +1,9 @@
+-- DAX query view check (Lab 14 step 8)
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    Store[region],
+    "Net Sales", [Net Sales],
+    "Gross Margin %", [Gross Margin %]
+)
+ORDER BY [Net Sales] DESC

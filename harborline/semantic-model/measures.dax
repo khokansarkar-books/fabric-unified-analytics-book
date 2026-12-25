@@ -1,0 +1,16 @@
+-- Harborline Sales: measures on fact_sales (section 14.4). Create each one as a separate measure.
+
+Net Sales = SUM ( fact_sales[net_amount] )
+
+Cost = SUM ( fact_sales[cost_amount] )
+
+Units = SUM ( fact_sales[quantity] )
+
+Gross Margin = [Net Sales] - [Cost]
+
+Gross Margin % = DIVIDE ( [Gross Margin], [Net Sales] )
+
+Avg Price per Unit = DIVIDE ( [Net Sales], [Units] )
+
+Net Sales LW =
+CALCULATE ( [Net Sales], DATEADD ( 'Date'[date_key], -7, DAY ) )

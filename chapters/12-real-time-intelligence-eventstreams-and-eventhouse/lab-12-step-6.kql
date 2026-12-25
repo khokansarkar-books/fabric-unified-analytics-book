@@ -1,0 +1,10 @@
+FreezerReadings | count
+
+FreezerReadings
+| summarize max_temp = max(temp_c) by store_id, freezer_id
+| where max_temp > -15
+
+FreezerReadings
+| where store_id == 37 and freezer_id == 1
+| project ts, temp_c
+| render timechart

@@ -1,0 +1,6 @@
+table fact_sales
+
+    measure 'Gross Margin %' = DIVIDE ( [Gross Margin], [Net Sales] )
+        formatString: 0.0%
+        displayFolder: Margin
+        description: "Gross margin as a share of net sales. Cost uses the supplier price valid on the sale date."

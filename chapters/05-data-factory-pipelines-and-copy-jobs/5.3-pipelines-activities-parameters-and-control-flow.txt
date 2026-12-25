@@ -1,0 +1,5 @@
+@pipeline().parameters.days_back                 -- a pipeline parameter
+@pipeline().RunId                                -- this run's ID
+@formatDateTime(utcNow(), 'yyyy-MM-dd')          -- today's date as text
+@activity('Merge POS to silver').output.status   -- a value from an earlier activity
+@concat('Files/landing/pos/sale_date=', variables('load_date'))

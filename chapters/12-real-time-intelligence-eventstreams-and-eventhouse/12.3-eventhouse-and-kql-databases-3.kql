@@ -1,0 +1,6 @@
+.create materialized-view FreezerAvg5m on table FreezerReadings
+{
+    FreezerReadings
+    | summarize avg_temp = avg(temp_c), max_temp = max(temp_c)
+        by store_id, freezer_id, bin(ts, 5m)
+}

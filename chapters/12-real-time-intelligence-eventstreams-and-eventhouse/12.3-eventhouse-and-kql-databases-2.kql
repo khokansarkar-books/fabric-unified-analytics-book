@@ -1,0 +1,2 @@
+.alter table FreezerReadings policy retention softdelete = 365d
+.alter table FreezerReadings policy caching hot = 30d

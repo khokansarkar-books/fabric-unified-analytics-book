@@ -1,0 +1,4 @@
+MATCH (s:Store)-[:HAS_FREEZER]->(f:Freezer)-[:HAD]->(b:TemperatureBreach)
+WHERE b.started_at > CURRENT_TIMESTAMP - DURATION('PT12H')
+RETURN s.store_name, f.freezer_key, b.max_temp_c
+ORDER BY b.max_temp_c DESC

@@ -1,0 +1,4 @@
+MATCH (s1:Store {store_id: 37})-[:SELLS]->(:Product)<-[:SUPPLIES]-(sup:Supplier)
+      -[:SUPPLIES]->(:Product)<-[:SELLS]-(s2:Store)
+WHERE s2.store_id <> 37
+RETURN DISTINCT sup.name, s2.store_name

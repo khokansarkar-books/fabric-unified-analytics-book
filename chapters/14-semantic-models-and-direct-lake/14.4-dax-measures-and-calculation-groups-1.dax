@@ -1,0 +1,11 @@
+Net Sales = SUM ( fact_sales[net_amount] )
+
+Cost = SUM ( fact_sales[cost_amount] )
+
+Units = SUM ( fact_sales[quantity] )
+
+Gross Margin = [Net Sales] - [Cost]
+
+Gross Margin % = DIVIDE ( [Gross Margin], [Net Sales] )
+
+Avg Price per Unit = DIVIDE ( [Net Sales], [Units] )

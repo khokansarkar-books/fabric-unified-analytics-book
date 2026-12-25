@@ -1,0 +1,23 @@
+// eh_coldchain: KQL database objects and queries (Chapters 12 and 13)
+// Run each block separately in a KQL queryset. Control commands start with a dot.
+
+// Retention and caching (12.3)
+.alter table FreezerReadings policy retention softdelete = 365d
+.alter table FreezerReadings policy caching hot = 30d
+
+// Five-minute averages (12.3)
+.create materialized-view FreezerAvg5m on table FreezerReadings
+{
+    FreezerReadings
+    | summarize avg_temp = avg(temp_c), max_temp = max(temp_c)
+        by store_id, freezer_id, bin(ts, 5m)
+}
+
+// Stored function used by the dashboard and Activator (13.1)
+.create-or-alter function with (folder = "coldchain")
+WarmFreezers(window: timespan, threshold: real) {
+    FreezerReadings
+    | where ts > ago(window)
+    | summarize max_temp = max(temp_c) by store_id, freezer_id
+    | where max_temp > threshold
+}

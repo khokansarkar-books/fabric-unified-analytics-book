@@ -1,0 +1,7 @@
+let threshold = -15.0;
+FreezerReadings
+| where ts > ago(1h)
+| summarize max_temp = max(temp_c) by store_id, freezer_id
+| join kind=inner (stores | project store_id, region) on store_id
+| summarize arg_max(max_temp, store_id, freezer_id) by region
+| extend status = iff(max_temp > threshold, "ALERT", "ok")

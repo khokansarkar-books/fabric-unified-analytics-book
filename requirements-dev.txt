@@ -1,0 +1,12 @@
+# Local test tools. Fabric notebooks already include their own libraries.
+pyspark==3.5.3
+pandas>=2.1
+pyarrow>=15
+duckdb>=1.1
+polars>=1.0
+deltalake>=0.22
+scikit-learn>=1.4
+mlflow-skinny>=2.17,<3
+sqlglot>=25
+python-hcl2>=4.3
+pytest>=8

@@ -1,0 +1,7 @@
+.create-or-alter function with (folder = "coldchain")
+WarmFreezers(window: timespan, threshold: real) {
+    FreezerReadings
+    | where ts > ago(window)
+    | summarize max_temp = max(temp_c) by store_id, freezer_id
+    | where max_temp > threshold
+}

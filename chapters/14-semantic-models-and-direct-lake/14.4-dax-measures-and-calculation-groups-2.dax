@@ -1,0 +1,2 @@
+Net Sales LW =
+CALCULATE ( [Net Sales], DATEADD ( 'Date'[date_key], -7, DAY ) )
