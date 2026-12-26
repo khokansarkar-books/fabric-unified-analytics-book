@@ -8,7 +8,7 @@ check = duckdb.sql("""
     SELECT nb.total AS notebook_total, mv.total AS view_total,
            ABS(nb.total - mv.total) AS diff
     FROM nb, mv
-""").fetchone()
+""").fetchall()[0]
 
 notebook_total, view_total, diff = check
 print(f"notebook={notebook_total:,.2f} view={view_total:,.2f} diff={diff:,.2f}")
