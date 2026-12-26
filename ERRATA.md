@@ -6,21 +6,19 @@ For readers of *Mastering Microsoft Fabric and Fabric IQ*, January 2027 edition.
 
 ## Corrections to printed listings
 
-### Lab 19 step 1 and the nightly pipeline: the `region` column disappears
+Both corrections below are fixed in the January 2027 edition files uploaded to Amazon on or after 26 December 2026; `chapters/` shows the fixed listings. They stay listed here for readers with an earlier copy.
 
-**Listings:** `chapters/19-security-and-governance/lab-19-step-1.py`, `chapters/04-the-lakehouse/lab-04-step-5.py`
+### Lab 19 step 1 and the nightly pipeline: the `region` column disappeared
 
-Lab 19 adds a `region` column to `hl_gold.daily_store_sales`, and the `NorthManagers` row rule filters on it. But the pipeline from Lab 5 runs the Lab 4 gold notebook every night, and that notebook rebuilds `daily_store_sales` without `region`. After the next nightly run the column is gone or empty, so North managers see no rows.
+**Earlier copies:** Lab 19 step 1 added a `region` column to `hl_gold.daily_store_sales` in a separate notebook. The pipeline from Lab 5 runs the Lab 4 gold notebook every night and rebuilds `daily_store_sales` without `region`, so after the next nightly run the column was gone or empty and the `NorthManagers` row rule returned no rows.
 
-**Fix:** build `region` in the gold notebook itself, so every nightly rebuild keeps it. [`harborline/lakehouse/nb_gold_daily_sales.py`](harborline/lakehouse/nb_gold_daily_sales.py) is the corrected notebook: it joins the stores table before writing, with `overwriteSchema` set. Paste it over the Lab 4 notebook's code; Lab 19 step 1 is then done. The next update of the book makes the same change to Lab 19 step 1.
+**Fix:** Lab 19 step 1 now updates `nb_gold_daily_sales` itself, so the column is built on every run. Use [`chapters/19-security-and-governance/lab-19-step-1.py`](chapters/19-security-and-governance/lab-19-step-1.py), which is also [`harborline/lakehouse/nb_gold_daily_sales.py`](harborline/lakehouse/nb_gold_daily_sales.py).
 
-### Lab 9 step 2: `fetchone()` fails on DuckDB 2.0
+### Lab 9 step 2: `fetchone()` failed on DuckDB 2.0
 
-**Listing:** `chapters/09-python-notebooks-and-developer-workflow/lab-09-step-2.py`
+**Earlier copies:** the data-quality check ended its query with `.fetchone()`. DuckDB 2.0 removed `fetchone()` from the relations that `duckdb.sql()` returns, so the check stopped with `AttributeError` where the notebook's DuckDB is 2.0 or later.
 
-DuckDB 2.0 removed `fetchone()` from the relations that `duckdb.sql()` returns, so the data-quality check stops with `AttributeError` where the notebook's DuckDB is 2.0 or later.
-
-**Fix:** use `.fetchall()[0]`, which works on DuckDB 1.x and 2.x. [`harborline/lakehouse/nb_dq_gold_check.py`](harborline/lakehouse/nb_dq_gold_check.py) has the change.
+**Fix:** `.fetchall()[0]`, which works on DuckDB 1.x and 2.x.
 
 ## Pieces added to make files complete
 

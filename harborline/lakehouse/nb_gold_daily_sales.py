@@ -3,8 +3,8 @@
 # Built in: Labs 4 and 19 of "Mastering Microsoft Fabric and Fabric IQ"
 # Cells are marked with "# %%". Paste each cell into its own notebook cell, or open
 # the file in VS Code with the Fabric extension.
-# This is the corrected Lab 19 step 1: the region column is built here, so the nightly
-# rebuild keeps it. See ERRATA.md.
+# The Lab 4 notebook as updated in Lab 19 step 1: it builds the region column, so the
+# nightly rebuild keeps it.
 
 # %% Build gold daily_store_sales from silver, with region
 from pyspark.sql import functions as F
