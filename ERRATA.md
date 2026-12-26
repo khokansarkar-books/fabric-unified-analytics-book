@@ -12,7 +12,7 @@ For readers of *Mastering Microsoft Fabric and Fabric IQ*, January 2027 edition.
 
 Lab 19 adds a `region` column to `hl_gold.daily_store_sales`, and the `NorthManagers` row rule filters on it. But the pipeline from Lab 5 runs the Lab 4 gold notebook every night, and that notebook rebuilds `daily_store_sales` without `region`. After the next nightly run the column is gone or empty, so North managers see no rows.
 
-**Fix:** build `region` in the gold notebook itself. [`harborline/lakehouse/nb_gold_daily_sales.py`](harborline/lakehouse/nb_gold_daily_sales.py) joins the stores table before writing, with `overwriteSchema` set. Use it in place of the Lab 4 notebook from Lab 19 onwards; Lab 19 step 1 is then not needed.
+**Fix:** build `region` in the gold notebook itself, so every nightly rebuild keeps it. [`harborline/lakehouse/nb_gold_daily_sales.py`](harborline/lakehouse/nb_gold_daily_sales.py) is the corrected notebook: it joins the stores table before writing, with `overwriteSchema` set. Paste it over the Lab 4 notebook's code; Lab 19 step 1 is then done. The next update of the book makes the same change to Lab 19 step 1.
 
 ### Lab 9 step 2: `fetchone()` fails on DuckDB 2.0
 
