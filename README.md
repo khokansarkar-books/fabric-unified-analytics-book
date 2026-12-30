@@ -107,6 +107,10 @@ Fabric capacity costs money while it runs. When you finish a session, **pause th
 
 ---
 
+## On the website
+
+- [Posts from this book](https://khokansarkar-books.github.io/books/fabric-unified-analytics/#posts): short, practical fixes for real problems
+
 ## Also in the Data & AI Mastering Series
 
 1. [Mastering ClickHouse](https://www.amazon.com/dp/B0HW34T51Z)
